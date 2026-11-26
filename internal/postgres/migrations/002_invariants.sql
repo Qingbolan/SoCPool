@@ -1,0 +1,10 @@
+ALTER TABLE tokens ADD COLUMN id uuid NOT NULL DEFAULT gen_random_uuid();
+CREATE UNIQUE INDEX token_identifier ON tokens(id);
+CREATE UNIQUE INDEX identity_email ON tenants(email) WHERE email<>'';
+ALTER TABLE requests ADD CONSTRAINT request_state CHECK (state IN ('queued','leased','sending','retry_wait','succeeded','failed','partial','unknown','cancelled','expired','interrupted'));
+ALTER TABLE requests ADD CONSTRAINT positive_version CHECK(version>0 AND lease_epoch>=0);
+ALTER TABLE attempts ADD CONSTRAINT positive_ordinal CHECK(ordinal>0 AND lease_epoch>0);
+CREATE INDEX attempt_tenant_start ON attempts(tenant_id,start_at);
+CREATE INDEX reservations_hold ON reservations(hold_until) WHERE NOT released;
+CREATE INDEX request_terminal_retention ON requests(finished_at) WHERE finished_at IS NOT NULL;
+INSERT INTO schema_migrations(version) VALUES(2);

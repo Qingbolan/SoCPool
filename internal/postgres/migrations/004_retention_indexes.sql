@@ -1,0 +1,10 @@
+CREATE INDEX request_tenant_time ON requests(tenant_id,created_at,id);
+CREATE INDEX attempt_start_time ON attempts(start_at) WHERE start_at IS NOT NULL;
+CREATE INDEX payload_expiry ON payloads(expires_at);
+CREATE INDEX result_expiry ON results(expires_at);
+CREATE INDEX export_expiry ON exports(expires_at) WHERE state<>'expired';
+CREATE INDEX event_retention ON events(created_at);
+CREATE INDEX report_retention ON reports(week_end);
+CREATE INDEX audit_retention ON audit_events(created_at);
+CREATE INDEX outbox_due ON mail_outbox(next_at) WHERE state='pending';
+INSERT INTO schema_migrations(version) VALUES(4);
