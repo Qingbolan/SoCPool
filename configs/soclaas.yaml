@@ -1,0 +1,45 @@
+profile: soclaas
+listen: 127.0.0.1:8081
+public_url: http://127.0.0.1:8081
+timezone: Asia/Singapore
+scheduler:
+  max_inflight: 12
+  max_sync_waiters: 256
+  max_queued_global: 50000
+  max_queued_per_tenant: 12000
+  queue_timeout_sync: 30s
+  attempt_timeout: 90s
+  confirmed_upstream_max_execution: 0s
+  unknown_hold: 30s
+  max_attempts: 1
+  retry_per_minute: 60
+embeddings:
+  max_inflight: 6
+  max_inflight_per_grant: 2
+  queue_timeout_sync: 120s
+  attempt_timeout: 120s
+  io_timeout: 110s
+limits:
+  body_bytes: 1048576
+  response_bytes: 8388608
+  sse_event_bytes: 32768
+  batch_bytes: 33554432
+  batch_items: 10000
+  storage_bytes: 1073741824
+  io_timeout: 60s
+  result_retention: 168h
+  metadata_days: 90
+secret_env:
+  soclaas/a: SOCLAAS_KEY_1
+  soclaas/b: SOCLAAS_KEY_2
+  soclaas/c: SOCLAAS_KEY_3
+tenants:
+  - {id: a, name: Researcher A, role: admin, token_env: SOCPOOL_TOKEN_A}
+  - {id: b, name: Researcher B, role: member, token_env: SOCPOOL_TOKEN_B}
+  - {id: c, name: Researcher C, role: member, token_env: SOCPOOL_TOKEN_C}
+quota_domains:
+  - {id: soclaas, starts_per_second: 10, max_inflight: 12, source: local-aggregate-cap, version: 1}
+  - {id: soclaas-a, starts_per_second: 4, rolling_second: true, window_seconds: 60, window_starts: 200, max_inflight: 4, source: owner-local-4-per-second-200-per-minute, version: 1}
+  - {id: soclaas-b, starts_per_second: 4, rolling_second: true, window_seconds: 60, window_starts: 200, max_inflight: 4, source: owner-local-4-per-second-200-per-minute, version: 1}
+  - {id: soclaas-c, starts_per_second: 4, rolling_second: true, window_seconds: 60, window_starts: 200, max_inflight: 4, source: owner-local-4-per-second-200-per-minute, version: 1}
+grants: []
