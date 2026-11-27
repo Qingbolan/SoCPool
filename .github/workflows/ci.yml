@@ -1,0 +1,33 @@
+name: Validate
+on: [push, pull_request]
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.7-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python3 scripts/setup-env.py
+      - run: python3 scripts/generate-openapi.py && make web
+      - run: go vet ./... && go test -race ./...
+      - run: |
+          set -a
+          source .env
+          set +a
+          export DATABASE_URL='postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable'
+          SOCPOOL_INTEGRATION=1 go test -race -count=1 ./tests -v
+      - run: cd web && npm audit --audit-level=high
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...

@@ -1,0 +1,112 @@
+profile: mock
+listen: 0.0.0.0:8080
+public_url: http://localhost:8080
+timezone: Asia/Singapore
+scheduler:
+  max_inflight: 64
+  max_sync_waiters: 256
+  max_queued_global: 50000
+  max_queued_per_tenant: 12000
+  queue_timeout_sync: 30s
+  attempt_timeout: 90s
+  confirmed_upstream_max_execution: 90s
+  max_attempts: 2
+  retry_per_minute: 60
+limits:
+  body_bytes: 1048576
+  response_bytes: 8388608
+  sse_event_bytes: 32768
+  batch_bytes: 33554432
+  batch_items: 10000
+  storage_bytes: 1073741824
+  io_timeout: 20s
+  result_retention: 168h
+  metadata_days: 90
+smtp:
+  addr: mailpit:1025
+  from: reports@socpool.local
+secret_env:
+  dev/mock-a: MOCK_UPSTREAM_KEY_A
+  dev/mock-b: MOCK_UPSTREAM_KEY_B
+  dev/mock-c: MOCK_UPSTREAM_KEY_C
+  dev/mock-d: MOCK_UPSTREAM_KEY_D
+tenants:
+  - {id: a, name: Researcher A, role: admin, email: researcher-a@socpool.local, token_env: SOCPOOL_TOKEN_A}
+  - {id: b, name: Researcher B, role: member, email: researcher-b@socpool.local, token_env: SOCPOOL_TOKEN_B}
+  - {id: c, name: Researcher C, role: member, email: researcher-c@socpool.local, token_env: SOCPOOL_TOKEN_C}
+  - {id: d, name: Researcher D, role: member, email: researcher-d@socpool.local, token_env: SOCPOOL_TOKEN_D}
+quota_domains:
+  - {id: mock-project, starts_per_second: 16, max_inflight: 64, source: mock-fixture-v1, version: 1}
+  - {id: mock-resource-a, starts_per_second: 4, max_inflight: 64, source: mock-fixture-v1, version: 1}
+  - {id: mock-resource-b, starts_per_second: 4, max_inflight: 64, source: mock-fixture-v1, version: 1}
+  - {id: mock-resource-c, starts_per_second: 4, max_inflight: 64, source: mock-fixture-v1, version: 1}
+  - {id: mock-resource-d, starts_per_second: 4, max_inflight: 64, source: mock-fixture-v1, version: 1}
+grants:
+  - id: resource-a
+    alias: Resource A
+    owner_id: a
+    project_id: mock-project
+    members: [a, b, c, d]
+    domains: [mock-project, mock-resource-a]
+    models:
+      mock-chat: [/v1/chat/completions, /v1/responses]
+      mock-embedding: [/v1/embeddings]
+    secret_ref: dev/mock-a
+    base_url: http://mock:8091
+    status: active
+    version: 1
+    expires_at: 2099-01-01T00:00:00Z
+    authorization_ref: synthetic-fixture-a
+    shared: true
+    share: 4
+  - id: resource-b
+    alias: Resource B
+    owner_id: b
+    project_id: mock-project
+    members: [a, b, c, d]
+    domains: [mock-project, mock-resource-b]
+    models:
+      mock-chat: [/v1/chat/completions, /v1/responses]
+      mock-embedding: [/v1/embeddings]
+    secret_ref: dev/mock-b
+    base_url: http://mock:8091
+    status: active
+    version: 1
+    expires_at: 2099-01-01T00:00:00Z
+    authorization_ref: synthetic-fixture-b
+    shared: true
+    share: 4
+  - id: resource-c
+    alias: Resource C
+    owner_id: c
+    project_id: mock-project
+    members: [a, b, c, d]
+    domains: [mock-project, mock-resource-c]
+    models:
+      mock-chat: [/v1/chat/completions, /v1/responses]
+      mock-embedding: [/v1/embeddings]
+    secret_ref: dev/mock-c
+    base_url: http://mock:8091
+    status: active
+    version: 1
+    expires_at: 2099-01-01T00:00:00Z
+    authorization_ref: synthetic-fixture-c
+    shared: true
+    share: 4
+  - id: resource-d
+    alias: Resource D
+    owner_id: d
+    project_id: mock-project
+    members: [a, b, c, d]
+    domains: [mock-project, mock-resource-d]
+    models:
+      mock-chat: [/v1/chat/completions, /v1/responses]
+      mock-embedding: [/v1/embeddings]
+    secret_ref: dev/mock-d
+    base_url: http://mock:8091
+    status: active
+    version: 1
+    expires_at: 2099-01-01T00:00:00Z
+    authorization_ref: synthetic-fixture-d
+    shared: true
+    share: 4
