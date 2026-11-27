@@ -1,0 +1,249 @@
+.login-layout {
+  --dusk: #0b1022;
+  --pane: #141a30e8;
+  --field: #0b1022ab;
+  --rim: #cbd5ff2b;
+  --wash: #1016308c;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 59fr 41fr;
+  align-items: center;
+  justify-items: center;
+  min-height: 100dvh;
+  background: var(--dusk);
+  overflow: hidden;
+}
+:root[data-theme="light"] .login-layout {
+  --pane: #ffffffeb;
+  --rim: #ffffffde;
+  --field: #ffffffd1;
+  --wash: #47529836;
+}
+.duck-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.duck-scene :is(canvas, img) {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left 42%;
+  transform: translateY(-50%);
+}
+.duck-scene canvas {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.duck-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 40%, var(--wash) 78%, #0d122c94),
+    linear-gradient(0deg, #10082463, transparent 27%);
+}
+.login-layout .login-tools {
+  position: absolute;
+  right: clamp(22px, 3vw, 56px);
+  top: clamp(20px, 3vw, 38px);
+  display: flex;
+  gap: 10px;
+}
+.login-tools .appearance-control {
+  background: #1318358c;
+  border: 1px solid #ffffff36;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  color: #fff;
+  backdrop-filter: blur(14px);
+}
+.login-tools .appearance-control:hover {
+  background: #38426dde;
+}
+.login-tools .appearance-control span {
+  display: none;
+}
+.login-form {
+  grid-column: 2;
+  width: min(88%, 420px);
+  margin: 94px 0;
+  padding: clamp(28px, 3.3vw, 46px);
+  border-radius: 26px;
+  background: var(--pane);
+  border: 1px solid var(--rim);
+  box-shadow:
+    inset 0 1px #ffffff14,
+    0 24px 90px #0603154d;
+  backdrop-filter: blur(26px);
+}
+.login-form .brand {
+  justify-content: center;
+  margin: 0 0 36px;
+  gap: 12px;
+  font-size: 29px;
+}
+.login-form label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.login-form input {
+  height: 48px;
+  font-size: 16px;
+  background: var(--field);
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 32%, transparent);
+  border-radius: 10px;
+}
+.login-form .button {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+@media (min-aspect-ratio: 19/10) {
+  .duck-scene :is(canvas, img),
+  .duck-scene {
+    width: min(100vw, 187dvh);
+  }
+  .duck-scene {
+    mask-image: linear-gradient(90deg, black 66%, transparent);
+  }
+  .login-layout {
+    grid-template-columns: min(59vw, 111dvh) auto;
+  }
+  .login-form {
+    justify-self: start;
+    margin-left: 5vw;
+  }
+}
+@media (max-aspect-ratio: 8/5) {
+  .duck-scene :is(canvas, img) {
+    height: auto;
+    mask-image: linear-gradient(transparent, black 8% 89%, transparent);
+  }
+  .duck-scene::before {
+    content: "";
+    position: absolute;
+    inset: -64px;
+    background: linear-gradient(#201e46 5%, #373260 29%, #763c40 94%);
+  }
+}
+@media (max-height: 565px) and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  .login-layout {
+    grid-template-columns: 55fr 45fr;
+  }
+  .duck-scene,
+  .duck-scene :is(canvas, img) {
+    width: min(92vw, 174dvh);
+    mask-image: none;
+  }
+  .duck-scene {
+    mask-image: linear-gradient(90deg, black 55%, transparent);
+  }
+  .login-form {
+    justify-self: center;
+    margin: 58px 0 12px;
+    padding: 16px 22px;
+  }
+  .login-form input,
+  .login-form .button {
+    height: 39px;
+    margin-top: 4px;
+  }
+  .login-form .brand {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .login-form label {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .login-layout .login-tools {
+    top: 10px;
+    right: 3vw;
+  }
+  .login-tools .appearance-control {
+    height: 34px;
+    width: 34px;
+  }
+}
+@media (max-width: 639px), (max-aspect-ratio: 6/5) {
+  .login-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    background: var(--canvas);
+    padding-bottom: clamp(24px, 5vh, 54px);
+    --scene-height: clamp(245px, 100svh - 366px, 101vw);
+  }
+  .duck-scene {
+    position: relative;
+    width: 100%;
+    height: var(--scene-height);
+    mask-image: linear-gradient(black 76%, transparent);
+  }
+  .duck-scene::before {
+    display: none;
+  }
+  .duck-scene :is(canvas, img) {
+    width: 100%;
+    height: 100%;
+    object-position: left 42%;
+    mask-image: none;
+  }
+  .duck-scene::after {
+    display: none;
+  }
+  .login-layout .login-tools {
+    position: relative;
+    align-self: center;
+    justify-content: flex-end;
+    z-index: 1;
+    width: min(86%, 386px);
+    top: auto;
+    right: auto;
+    height: 0;
+    gap: 8px;
+    margin-top: auto;
+    transform: translateY(2px);
+  }
+  .login-tools .appearance-control {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+    width: 36px;
+    height: 36px;
+  }
+  .login-tools .appearance-control:hover {
+    background: var(--surface-hover);
+  }
+  .login-form {
+    margin: 0 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+    width: min(86%, 386px);
+  }
+  .login-form .brand {
+    justify-content: start;
+    margin-bottom: 24px;
+    width: fit-content;
+    font-size: 26px;
+  }
+  .login-form input {
+    background: var(--surface);
+  }
+}

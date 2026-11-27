@@ -1,0 +1,71 @@
+/* Self-hosted Geist 1.9.2, SIL OFL. See public/fonts/LICENSE.txt. */
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/Geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --font-sans: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  --canvas: #111214;
+  --sidebar: #0d0e10;
+  --surface: #191a1d;
+  --surface-subtle: #141518;
+  --surface-hover: #232529;
+  --border: #2b2d32;
+  --border-strong: #41444c;
+  --text: #f0f1f3;
+  --text-secondary: #b4b6be;
+  --muted: #9599a5;
+  --accent: #63d9ad;
+  --accent-hover: #8ce8c4;
+  --accent-text: #0d3023;
+  --accent-soft: #18352a;
+  --danger: #ff9b99;
+  --danger-soft: #3b2326;
+  --warning: #e9c16c;
+  --warning-soft: #332c1d;
+  --info: #a6bce9;
+  --info-soft: #222c3f;
+  --chart-start: #63d9ad;
+  --chart-end: #a6bce9;
+  --shadow: 0 8px 28px #00000026;
+  --overlay: #090a0cb8;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --sidebar: #f3f3f4;
+  --surface: #ffffff;
+  --surface-subtle: #f7f7f8;
+  --surface-hover: #ededf0;
+  --border: #e3e4e7;
+  --border-strong: #b9bcc4;
+  --text: #1b1c20;
+  --text-secondary: #535762;
+  --muted: #6b707c;
+  --accent: #147c57;
+  --accent-hover: #106543;
+  --accent-text: #ffffff;
+  --accent-soft: #e5f3ec;
+  --danger: #b63a42;
+  --danger-soft: #fcebed;
+  --warning: #8b640c;
+  --warning-soft: #fcf3dd;
+  --info: #3e5d98;
+  --info-soft: #edf1fa;
+  --chart-start: #147c57;
+  --chart-end: #5478bd;
+  --shadow: 0 8px 28px #16191f0b;
+  --overlay: #17192170;
+}
